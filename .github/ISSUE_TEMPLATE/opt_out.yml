@@ -1,0 +1,26 @@
+name: Opt-out or removal request
+description: For AI vendors, agent operators and site owners who want to be excluded or have a canary removed.
+labels: [opt-out]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests are handled promptly and in good faith (see ETHICS.md, section 7).
+        This form is public. For a private request, use the contact address on the deployment's `/about` page.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - Exclude my agent's or service's traffic from measurements
+        - Remove a canary planted on a surface I control
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which service, network or user agent, or which URL hosts the canary. Don't include personal data.
+    validations:
+      required: true

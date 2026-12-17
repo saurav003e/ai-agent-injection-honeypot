@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in the tool is broken or wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security issue?** Don't file it here: use [private vulnerability reporting](../../security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. honeypot mint --campaign test --surface web_page --concealment visible
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options: [SQLite, Postgres, Not sure]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove any IP addresses, tokens or salts before pasting.
+      render: text
